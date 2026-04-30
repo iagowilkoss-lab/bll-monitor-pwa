@@ -1,7 +1,7 @@
 {
-  "name": "BLL Monitor — Chat de Sessões",
+  "name": "BLL Monitor — Robô de Sessões",
   "short_name": "BLL Monitor",
-  "description": "Monitoramento de chat ao vivo em sessões de pregão eletrônico BLL Compras",
+  "description": "Monitoramento automático de chat de pregões BLL com notificações push",
   "start_url": "/index.html",
   "display": "standalone",
   "orientation": "portrait",

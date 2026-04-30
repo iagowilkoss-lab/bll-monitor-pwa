@@ -15,82 +15,108 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --bg:#0a0c10;--bg2:#10141c;--bg3:#161b26;--border:#1e2535;
-  --amber:#f5a623;--green:#22c55e;--red:#ef4444;--blue:#3b82f6;
+  --amber:#f5a623;--green:#22c55e;--red:#ef4444;--blue:#3b82f6;--purple:#a855f7;
   --text:#e2e8f0;--text-dim:#64748b;--text-mid:#94a3b8;
   --safe-top:env(safe-area-inset-top);--safe-bot:env(safe-area-inset-bottom);
 }
 html,body{height:100%;overflow:hidden;}
-body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;padding-top:var(--safe-top);padding-bottom:var(--safe-bot);}
-.header{background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
-.logo{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--amber);letter-spacing:2px;}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);
+  display:flex;flex-direction:column;padding-top:var(--safe-top);padding-bottom:var(--safe-bot);}
+
+/* HEADER */
+.hdr{background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:10px 14px;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+  color:var(--amber);letter-spacing:2px;}
 .logo span{color:var(--text-dim);}
 .hright{margin-left:auto;display:flex;align-items:center;gap:8px;}
 .pulse{width:8px;height:8px;border-radius:50%;background:var(--text-dim);animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .stxt{font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;}
-.btn{background:var(--amber);color:#000;border:none;padding:7px 12px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;}
-.btn-g{background:transparent;color:var(--text-dim);border:1px solid var(--border);padding:5px 10px;border-radius:4px;font-size:10px;cursor:pointer;}
-.btn-sm{background:transparent;border:1px solid var(--border);color:var(--text-dim);padding:3px 7px;border-radius:3px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;}
-.btn-danger{border-color:#3f1010;color:#ef4444;}
+.btn{background:var(--amber);color:#000;border:none;padding:7px 12px;
+  border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;transition:.15s;}
+.btn:active{opacity:.8;}
+.btn-g{background:transparent;color:var(--text-dim);border:1px solid var(--border);
+  padding:5px 10px;border-radius:4px;font-size:10px;cursor:pointer;transition:.15s;}
+.btn-g:active{border-color:var(--amber);color:var(--amber);}
+.btn-sm{background:transparent;border:1px solid var(--border);color:var(--text-dim);
+  padding:3px 7px;border-radius:3px;font-size:10px;cursor:pointer;font-family:'JetBrains Mono',monospace;}
+.btn-danger{border-color:#3f1010 !important;color:#ef4444 !important;}
 .btn-icon{background:transparent;border:none;color:var(--text-dim);font-size:18px;cursor:pointer;padding:2px 4px;}
+
+/* LAYOUT */
 .main{display:flex;flex:1;overflow:hidden;}
-.sidebar{width:200px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
-@media(max-width:640px){.sidebar{display:none;}.sidebar.open{display:flex;position:fixed;inset:0;z-index:50;width:100%;padding-top:calc(44px + var(--safe-top));}}
+
+/* SIDEBAR */
+.sidebar{width:210px;background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;}
+@media(max-width:640px){
+  .sidebar{display:none;}
+  .sidebar.open{display:flex;position:fixed;inset:0;z-index:50;width:100%;
+    padding-top:calc(44px + var(--safe-top));}
+}
 .ss{padding:10px 12px;border-bottom:1px solid var(--border);}
-.slbl{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--text-dim);text-transform:uppercase;margin-bottom:6px;font-family:'JetBrains Mono',monospace;}
-.sitem{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:4px;cursor:pointer;margin-bottom:2px;border-left:2px solid transparent;}
-.sitem.active{background:var(--bg3);border-left-color:var(--amber);}
-.sdot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
-.sdot.online{background:var(--green);box-shadow:0 0 4px var(--green);}
-.sdot.demo{background:var(--blue);box-shadow:0 0 4px var(--blue);}
-.sdot.error{background:var(--red);}
-.sdot.loading{background:var(--amber);animation:pulse 1s infinite;}
-.sdot.offline{background:var(--text-dim);}
-.sname{font-size:11px;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.sbadge{background:var(--amber);color:#000;font-size:9px;font-weight:700;padding:1px 5px;border-radius:10px;font-family:'JetBrains Mono',monospace;}
+.slbl{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--text-dim);
+  text-transform:uppercase;margin-bottom:6px;font-family:'JetBrains Mono',monospace;}
 .srow{display:flex;justify-content:space-between;margin-bottom:3px;}
 .slb{font-size:11px;color:var(--text-dim);}
 .svl{font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--amber);}
-.isel{background:var(--bg3);border:1px solid var(--border);color:var(--text);font-size:10px;padding:2px 4px;border-radius:3px;font-family:'JetBrains Mono',monospace;}
-/* push status banner */
-.push-banner{padding:6px 10px;font-size:10px;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:8px;}
-.push-banner.ok{color:var(--green);}
-.push-banner.warn{color:var(--amber);}
-.push-banner.err{color:var(--red);}
-/* server config */
-.srv-row{display:flex;gap:4px;margin-bottom:4px;}
-.srv-input{flex:1;background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:5px 7px;border-radius:4px;font-size:10px;font-family:'JetBrains Mono',monospace;outline:none;}
+.srv-input{width:100%;background:var(--bg3);border:1px solid var(--border);color:var(--text);
+  padding:6px 8px;border-radius:4px;font-size:10px;font-family:'JetBrains Mono',monospace;outline:none;margin-bottom:6px;}
 .srv-input:focus{border-color:var(--amber);}
-/* content */
+.pbanner{padding:5px 8px;font-size:10px;font-family:'JetBrains Mono',monospace;
+  border-radius:4px;margin-top:4px;}
+.pbanner.ok{color:var(--green);background:rgba(34,197,94,.07);}
+.pbanner.warn{color:var(--amber);background:rgba(245,166,35,.07);}
+.pbanner.err{color:var(--red);background:rgba(239,68,68,.07);}
+.nstatus{font-size:9px;color:var(--text-dim);margin-top:5px;font-family:'JetBrains Mono',monospace;}
+
+/* SESSION CARDS */
 .content{flex:1;display:flex;flex-direction:column;overflow:hidden;}
-.mbar{display:none;background:var(--bg2);border-bottom:1px solid var(--border);padding:7px 12px;align-items:center;gap:8px;flex-shrink:0;}
+.mbar{display:none;background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:7px 12px;align-items:center;gap:8px;flex-shrink:0;}
 @media(max-width:640px){.mbar{display:flex;}}
-.tabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg2);flex-shrink:0;overflow-x:auto;}
-.tabs::-webkit-scrollbar{display:none;}
-.tab{padding:8px 14px;font-size:10px;font-family:'JetBrains Mono',monospace;color:var(--text-dim);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px;flex-shrink:0;}
-.tab.active{color:var(--amber);border-bottom-color:var(--amber);}
-.tbadge{background:var(--amber);color:#000;font-size:8px;font-weight:700;padding:1px 4px;border-radius:8px;}
-#tc{flex:1;display:flex;flex-direction:column;overflow:hidden;}
-.ca{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:2px;-webkit-overflow-scrolling:touch;}
-.ca::-webkit-scrollbar{width:3px;}
-.ca::-webkit-scrollbar-thumb{background:var(--border);}
-.msg{display:flex;gap:8px;padding:5px 8px;border-radius:4px;border-left:2px solid transparent;}
-.msg.hl{background:rgba(245,166,35,.07);border-left-color:var(--amber);}
-.mt{font-size:9px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;white-space:nowrap;padding-top:2px;width:38px;flex-shrink:0;}
-.mb{flex:1;}
-.ms{font-size:9px;font-weight:700;margin-bottom:2px;font-family:'JetBrains Mono',monospace;}
-.ms.pregoeiro{color:#f5a623;}.ms.licitante{color:#3b82f6;}.ms.sistema{color:#22c55e;}
-.mtx{font-size:12px;color:var(--text);line-height:1.5;}
-.mtx.sis{font-style:italic;color:var(--text-mid);font-size:11px;}
-.nb{display:inline-block;background:var(--amber);color:#000;font-size:7px;font-weight:700;padding:1px 4px;border-radius:3px;margin-left:4px;font-family:'JetBrains Mono',monospace;vertical-align:middle;}
-.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--text-dim);padding:20px;text-align:center;}
-.empty-icon{font-size:40px;opacity:.3;}
-.cf{padding:8px 12px;border-top:1px solid var(--border);background:var(--bg2);display:flex;gap:8px;align-items:center;flex-shrink:0;}
-.cfi{flex:1;font-size:9px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-/* modal */
-.mo{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:flex-end;justify-content:center;z-index:100;}
+.session-list{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;}
+.session-list::-webkit-scrollbar{width:3px;}
+.session-list::-webkit-scrollbar-thumb{background:var(--border);}
+
+/* SESSION CARD */
+.scard{background:var(--bg2);border:1px solid var(--border);border-radius:8px;
+  padding:12px 14px;transition:.15s;border-left:3px solid var(--border);}
+.scard.monitoring{border-left-color:var(--green);}
+.scard.starting,.scard.logging_in{border-left-color:var(--amber);}
+.scard.error{border-left-color:var(--red);}
+.scard.stopped{border-left-color:var(--text-dim);opacity:.6;}
+.sc-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.sc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sc-dot.monitoring{background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 2s infinite;}
+.sc-dot.starting,.sc-dot.logging_in{background:var(--amber);animation:pulse 1s infinite;}
+.sc-dot.error{background:var(--red);}
+.sc-dot.stopped{background:var(--text-dim);}
+.sc-name{font-size:13px;font-weight:700;flex:1;}
+.sc-status{font-size:9px;font-family:'JetBrains Mono',monospace;
+  padding:2px 6px;border-radius:3px;background:var(--bg3);color:var(--text-dim);}
+.sc-status.monitoring{color:var(--green);}
+.sc-status.error{color:var(--red);}
+.sc-status.logging_in{color:var(--amber);}
+.sc-url{font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:6px;}
+.sc-stats{display:flex;gap:16px;font-size:10px;color:var(--text-mid);font-family:'JetBrains Mono',monospace;}
+.sc-stat span{color:var(--amber);}
+.sc-actions{display:flex;gap:6px;margin-top:8px;}
+
+/* EMPTY */
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;color:var(--text-dim);padding:20px;text-align:center;}
+.ei{font-size:40px;opacity:.3;}
+
+/* MODAL */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;
+  align-items:flex-end;justify-content:center;z-index:100;}
 @media(min-width:640px){.mo{align-items:center;}}
-.modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px 16px 0 0;width:100%;max-width:480px;padding-bottom:var(--safe-bot);animation:sheetUp .25s ease;}
+.modal{background:var(--bg2);border:1px solid var(--border);
+  border-radius:16px 16px 0 0;width:100%;max-width:500px;
+  padding-bottom:var(--safe-bot);animation:sheetUp .25s ease;}
 @media(min-width:640px){.modal{border-radius:10px;}}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .mhandle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:10px auto 0;}
@@ -98,552 +124,373 @@ body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);displa
 .mtitle{font-size:13px;font-weight:700;}
 .mbdy{padding:0 16px 12px;display:flex;flex-direction:column;gap:12px;max-height:65vh;overflow-y:auto;}
 .fg{display:flex;flex-direction:column;gap:4px;}
-.fl{font-size:10px;font-weight:700;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;font-family:'JetBrains Mono',monospace;}
-.fi{background:var(--bg3);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:6px;font-size:13px;font-family:'JetBrains Mono',monospace;outline:none;-webkit-appearance:none;width:100%;}
+.fl{font-size:10px;font-weight:700;color:var(--text-dim);text-transform:uppercase;
+  letter-spacing:1px;font-family:'JetBrains Mono',monospace;}
+.fi{background:var(--bg3);border:1px solid var(--border);color:var(--text);
+  padding:10px;border-radius:6px;font-size:13px;font-family:'JetBrains Mono',monospace;
+  outline:none;-webkit-appearance:none;width:100%;}
 .fi:focus{border-color:var(--amber);}
 .fi::placeholder{color:var(--text-dim);}
 .fh{font-size:10px;color:var(--text-dim);line-height:1.5;}
 .mftr{padding:10px 16px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
-.ibox{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);border-radius:6px;padding:10px;font-size:11px;color:var(--text-mid);line-height:1.6;}
+.ibox{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.2);
+  border-radius:6px;padding:10px;font-size:11px;color:var(--text-mid);line-height:1.6;}
 .ibox strong{color:var(--blue);}
 .ibox-warn{background:rgba(245,166,35,.07);border-color:rgba(245,166,35,.25);}
 .ibox-warn strong{color:var(--amber);}
-/* alerts */
-.af{position:fixed;top:calc(54px + var(--safe-top));right:10px;left:10px;background:var(--bg2);border:1px solid var(--amber);border-left:4px solid var(--amber);padding:10px 12px;border-radius:8px;font-size:12px;color:var(--text);z-index:200;box-shadow:0 4px 20px rgba(0,0,0,.6);animation:sld .3s ease;}
+
+/* ALERTS */
+.af{position:fixed;top:calc(54px + var(--safe-top));right:10px;left:10px;
+  background:var(--bg2);border:1px solid var(--amber);border-left:4px solid var(--amber);
+  padding:10px 12px;border-radius:8px;font-size:12px;color:var(--text);z-index:200;
+  box-shadow:0 4px 20px rgba(0,0,0,.6);animation:sld .3s ease;}
 @keyframes sld{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
 .at{font-size:11px;font-weight:700;color:var(--amber);margin-bottom:2px;font-family:'JetBrains Mono',monospace;}
 .am{font-size:11px;color:var(--text-mid);}
-.kwh{background:rgba(245,166,35,.2);color:var(--amber);padding:0 2px;border-radius:2px;}
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="logo">BLL <span>//</span> MONITOR</div>
+<div class="hdr">
+  <div class="logo">BLL <span>//</span> ROBÔ</div>
   <div id="clk" style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace">--:--:--</div>
   <div class="hright">
     <div id="gpulse" class="pulse"></div>
-    <span id="gst" class="stxt">0</span>
-    <button class="btn-icon" id="sndBtn" onclick="toggleSnd()">🔔</button>
+    <span id="gst" class="stxt">desconectado</span>
     <button class="btn" onclick="openAdd()">+ Sessão</button>
   </div>
 </div>
 
 <div class="mbar">
-  <button class="btn-g" onclick="toggleSidebar()" style="font-size:11px">☰</button>
-  <span id="mst" style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace">0 sessões</span>
-  <button class="btn-g" onclick="addDemo()" style="margin-left:auto;font-size:10px;border-color:#1e3a5f;color:#3b82f6">Demo</button>
+  <button class="btn-g" onclick="toggleSidebar()">☰</button>
+  <span id="mst" style="font-size:10px;color:var(--text-dim);font-family:'JetBrains Mono',monospace">—</span>
+  <button class="btn-g" onclick="openAdd()" style="margin-left:auto">+ Sessão</button>
 </div>
 
 <div class="main">
+  <!-- SIDEBAR -->
   <div class="sidebar" id="sidebar">
-    <div class="ss" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px">
-      <div class="slbl" style="margin:0">Sessões</div>
-      <button id="cbtn" class="btn-icon" onclick="toggleSidebar()" style="display:none">✕</button>
-    </div>
-    <div class="ss" style="padding-top:4px">
-      <div id="slist"><div style="font-size:10px;color:var(--text-dim)">Nenhuma sessão</div></div>
-      <button class="btn-g" style="width:100%;margin-top:8px;font-size:10px" onclick="openAdd()">+ Nova</button>
-    </div>
-    <!-- SERVER CONFIG -->
     <div class="ss">
-      <div class="slbl">Servidor Backend</div>
-      <div class="srv-row">
-        <input class="srv-input" id="srvUrl" placeholder="https://seu-app.railway.app" value="">
-        <button class="btn-sm" onclick="saveServer()" style="white-space:nowrap">Salvar</button>
-      </div>
-      <div id="pushBanner" class="push-banner warn">⚠ Configure o servidor</div>
+      <div class="slbl">Servidor Railway</div>
+      <input class="srv-input" id="srvUrl" placeholder="https://xxx.railway.app"
+        value="" onchange="">
+      <button class="btn-g" style="width:100%;font-size:10px" onclick="saveServer()">Conectar</button>
+      <div id="pbanner" class="pbanner warn">⚠ Configure o servidor</div>
     </div>
     <div class="ss">
       <div class="slbl">Notificações Push</div>
       <button class="btn-g" id="notifBtn" onclick="requestNotif()" style="width:100%;font-size:10px">🔔 Ativar notificações</button>
-      <div id="notifStatus" style="font-size:9px;color:var(--text-dim);margin-top:6px;font-family:'JetBrains Mono',monospace">Aguardando permissão...</div>
+      <div id="nstatus" class="nstatus">Aguardando permissão...</div>
     </div>
     <div class="ss">
       <div class="slbl">Estatísticas</div>
-      <div class="srow"><span class="slb">Mensagens</span><span class="svl" id="stT">0</span></div>
-      <div class="srow"><span class="slb">Alertas</span><span class="svl" id="stA">0</span></div>
-      <div class="srow"><span class="slb">Ativas</span><span class="svl" id="stAct">0</span></div>
+      <div class="srow"><span class="slb">Sessões ativas</span><span class="svl" id="stAct">0</span></div>
+      <div class="srow"><span class="slb">Dispositivos</span><span class="svl" id="stDev">0</span></div>
+    </div>
+    <div class="ss">
+      <div class="slbl">Ações</div>
+      <button class="btn-g" style="width:100%;font-size:10px;margin-bottom:6px" onclick="testPush()">📲 Enviar push de teste</button>
+      <button class="btn-g" style="width:100%;font-size:10px" onclick="refreshStatus()">🔄 Atualizar status</button>
     </div>
     <div class="ss">
       <div class="slbl">Palavras-chave</div>
-      <div id="kwl" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px"></div>
-      <div style="display:flex;gap:4px">
-        <input class="fi" style="font-size:11px;padding:6px 8px" id="kwi" placeholder="Ex: recurso" onkeydown="if(event.key==='Enter')addKw()">
-        <button class="btn-sm" onclick="addKw()">+</button>
-      </div>
-    </div>
-    <div class="ss">
-      <div class="slbl">Intervalo local</div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
-        <span style="font-size:10px;color:var(--text-dim)">A cada</span>
-        <select class="isel" onchange="ST.interval=+this.value">
-          <option value="5">5s</option><option value="10" selected>10s</option>
-          <option value="15">15s</option><option value="30">30s</option>
-        </select>
+      <div style="font-size:9px;color:var(--text-dim);line-height:1.7;font-family:'JetBrains Mono',monospace">
+        Configuradas no servidor via variável KEYWORDS no .env do Railway.
       </div>
     </div>
   </div>
 
+  <!-- CONTENT -->
   <div class="content">
-    <div class="tabs" id="tb">
-      <div class="tab active" id="tab-home" onclick="sw('home')">INÍCIO</div>
-    </div>
-    <div id="tc">
-      <div class="empty" id="view-home">
-        <div class="empty-icon">📡</div>
-        <div style="font-size:15px;font-weight:700">BLL Monitor</div>
-        <div style="font-size:12px;line-height:1.6;max-width:260px;color:var(--text-dim)">Monitore o chat de sessões de pregão e receba notificações mesmo com o iPhone bloqueado.</div>
+    <div class="session-list" id="sessionList">
+      <div class="empty" id="emptyState">
+        <div class="ei">🤖</div>
+        <div style="font-size:15px;font-weight:700">Robô BLL Monitor</div>
+        <div style="font-size:12px;line-height:1.6;max-width:280px;color:var(--text-dim)">
+          Configure o servidor Railway na sidebar, ative as notificações e adicione as sessões de pregão.<br><br>
+          O robô faz login no BLL automaticamente e monitora o chat 24h — sem precisar do Mac.
+        </div>
         <button class="btn" onclick="openAdd()" style="padding:10px 20px;font-size:13px">+ Adicionar Sessão</button>
-        <button class="btn-g" onclick="addDemo()" style="font-size:12px">▶ Modo demonstração</button>
-        <button class="btn-g" onclick="openSetup()" style="font-size:11px;border-color:#1e3a5f;color:#3b82f6">⚙ Configurar servidor push</button>
+        <button class="btn-g" onclick="openSetup()" style="font-size:11px;border-color:#1e3a5f;color:#3b82f6">⚙ Como configurar o servidor</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ADD MODAL -->
+<!-- ADD SESSION MODAL -->
 <div id="addM" class="mo" style="display:none" onclick="if(event.target===this)closeAdd()">
   <div class="modal">
     <div class="mhandle"></div>
-    <div class="mhdr"><div class="mtitle">Adicionar Sessão</div><button class="btn-sm" onclick="closeAdd()">✕</button></div>
+    <div class="mhdr"><div class="mtitle">Adicionar Sessão para Monitorar</div><button class="btn-sm" onclick="closeAdd()">✕</button></div>
     <div class="mbdy">
-      <div class="fg"><label class="fl">Nome</label><input class="fi" id="nN" placeholder="Pregão 08/2026 – Paulo Frontin/PR"></div>
-      <div class="fg"><label class="fl">URL da Sessão BLL</label><input class="fi" id="nU" placeholder="https://bllcompras.com/..." type="url"></div>
       <div class="fg">
-        <label class="fl">Endpoint da API de Chat</label>
-        <input class="fi" id="nE" placeholder="https://bllcompras.com/api/GetMensagens?..." type="url">
-        <div class="fh">Para dados reais. Deixe em branco para modo demo.</div>
+        <label class="fl">Nome do Pregão</label>
+        <input class="fi" id="nName" placeholder="Pregão 08/2026 – Paulo Frontin/PR">
       </div>
-      <div class="ibox">
-        <strong>Com servidor configurado:</strong> o backend fará o polling e enviará notificações push ao seu iPhone mesmo com o app fechado. Sem endpoint = modo demonstração.
+      <div class="fg">
+        <label class="fl">URL da Sessão BLL</label>
+        <input class="fi" id="nUrl" placeholder="https://bllcompras.com/Home/Pregao?id=XXXXX" type="url">
+        <div class="fh">URL completa da página da sessão no BLL Compras</div>
+      </div>
+      <div class="ibox ibox-warn">
+        <strong>Como funciona:</strong> o robô no Railway abre essa URL, faz login com suas credenciais BLL e monitora o chat automaticamente. Você recebe push no iPhone quando o Pregoeiro falar ou uma palavra-chave aparecer.
       </div>
     </div>
     <div class="mftr">
       <button class="btn-g" onclick="closeAdd()">Cancelar</button>
-      <button class="btn-g" onclick="addDemo();closeAdd()" style="border-color:#1e3a5f;color:#3b82f6">Demo</button>
-      <button class="btn" onclick="addSession()">Adicionar</button>
+      <button class="btn" onclick="addSession()">Adicionar ao Robô</button>
     </div>
   </div>
 </div>
 
 <!-- SETUP MODAL -->
 <div id="setupM" class="mo" style="display:none" onclick="if(event.target===this)closeSetup()">
-  <div class="modal">
+  <div class="modal" style="max-width:520px">
     <div class="mhandle"></div>
-    <div class="mhdr"><div class="mtitle">Configurar Servidor Push</div><button class="btn-sm" onclick="closeSetup()">✕</button></div>
+    <div class="mhdr"><div class="mtitle">Como configurar o servidor</div><button class="btn-sm" onclick="closeSetup()">✕</button></div>
     <div class="mbdy">
-      <div class="ibox ibox-warn">
-        <strong>Fluxo:</strong> iPhone (PWA) → Servidor (Railway) → Polling BLL → Web Push → iPhone bloqueado ✓
+      <div class="ibox">
+        <strong>Arquitetura:</strong><br>
+        Railway (Chrome headless) → Login BLL → Monitora chat → Web Push → iPhone bloqueado ✓
       </div>
       <div class="fg">
-        <label class="fl">URL do Servidor</label>
-        <input class="fi" id="setupUrl" placeholder="https://bll-monitor-xxx.railway.app">
-        <div class="fh">Cole aqui a URL gerada pelo Railway após o deploy do servidor.</div>
+        <div class="fl">Variáveis obrigatórias no Railway</div>
+        <div style="background:var(--bg3);border-radius:6px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:10px;line-height:1.9;color:var(--text-mid)">
+          <span style="color:var(--amber)">BLL_USER</span>=seu@email.com<br>
+          <span style="color:var(--amber)">BLL_PASS</span>=suasenha<br>
+          <span style="color:var(--amber)">VAPID_PUBLIC_KEY</span>=BJE_6p...<br>
+          <span style="color:var(--amber)">VAPID_PRIVATE_KEY</span>=D23iet...<br>
+          <span style="color:var(--amber)">VAPID_EMAIL</span>=mailto:seu@email.com<br>
+          <span style="color:var(--amber)">KEYWORDS</span>=habilitação,recurso,adjudicado
+        </div>
+        <div class="fh">As chaves VAPID completas estão no arquivo .env.example dentro da pasta server/</div>
       </div>
       <div class="fg">
-        <label class="fl">Como fazer deploy (Railway)</label>
-        <div style="font-size:10px;color:var(--text-mid);line-height:1.9;background:var(--bg3);padding:10px;border-radius:6px;font-family:'JetBrains Mono',monospace">
-          1. Acesse <span style="color:var(--amber)">railway.app</span> → New Project → Deploy from GitHub<br>
-          2. Suba a pasta <span style="color:var(--amber)">server/</span> em um repositório<br>
-          3. Em Variables, adicione as vars do arquivo <span style="color:var(--amber)">.env</span><br>
-          4. Railway gera uma URL HTTPS automaticamente<br>
-          5. Cole aqui e clique em Conectar
+        <div class="fl">Deploy no Railway</div>
+        <div style="font-size:11px;color:var(--text-mid);line-height:1.9;background:var(--bg3);padding:10px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:10px">
+          1. Suba a pasta <span style="color:var(--amber)">server/</span> no GitHub<br>
+          2. railway.app → Deploy from GitHub → selecione o repo<br>
+          3. Settings → adicione as variáveis acima<br>
+          4. O Railway usa o <span style="color:var(--amber)">Dockerfile</span> e instala o Chrome automaticamente<br>
+          5. Gere um domínio público → cole aqui na sidebar
         </div>
       </div>
     </div>
-    <div class="mftr">
-      <button class="btn-g" onclick="closeSetup()">Cancelar</button>
-      <button class="btn" onclick="connectServer()">Conectar</button>
-    </div>
+    <div class="mftr"><button class="btn" onclick="closeSetup()">Entendido</button></div>
   </div>
 </div>
 
 <div id="alerts"></div>
 
 <script>
-// ── CONFIG ─────────────────────────────────────────────────────
-// VAPID public key gerada para este app — deve coincidir com o servidor
-const VAPID_PUBLIC_KEY = 'BN2nuf0KPT0AH07nXAuAsutnKL8W4OwOKzBMvlm_v_A2FbnXaOqfJPqTtoBf4dJTumhDd5c9X4_JVtZ_M19d4WI';
+const VAPID_PUBLIC_KEY = 'BJE_6pDPyrCKINQ9PlLazr3xbh9RT-fDaCmDZ9T2JHm3PBXHgwTdIrdrMc5nMaaA_zjEKKR1yeZuffVjskoxLRc';
 
-// ── STATE ──────────────────────────────────────────────────────
 const ST = {
-  sessions:[], tab:'home', snd:true,
-  kws:['habilitação','recurso','desclassificado','adjudicado','homologado','intenção'],
-  interval:10, msgs:0, alerts:0, timers:{}, demoIdx:{},
-  sideOpen:false,
-  serverUrl: localStorage.getItem('bll_server_url') || '',
-  deviceId: localStorage.getItem('bll_device_id') || ('dev_'+Math.random().toString(36).slice(2)),
-  swReg: null,
-  pushSub: null,
+  serverUrl: localStorage.getItem('bll_robot_server') || '',
+  deviceId: localStorage.getItem('bll_device_id') || ('dev_' + Math.random().toString(36).slice(2)),
+  swReg: null, pushSub: null,
+  sessions: [], sideOpen: false,
+  pollTimer: null,
 };
 localStorage.setItem('bll_device_id', ST.deviceId);
 
-const DEMO=[
-  {s:'SISTEMA',t:'sistema',x:'Sessão aberta. Aguardando início da fase de propostas.'},
-  {s:'PREGOEIRO',t:'pregoeiro',x:'Boa tarde. Iniciamos análise das propostas — item 01: Serviços de coleta de RSU.'},
-  {s:'LICITANTE-7823',t:'licitante',x:'Sr. Pregoeiro, solicito esclarecimento sobre o atestado de habilitação técnica (item 7.3).'},
-  {s:'PREGOEIRO',t:'pregoeiro',x:'O atestado deve demonstrar execução compatível em características, quantidades e prazo, conforme art. 67 da Lei 14.133/2021.'},
-  {s:'SISTEMA',t:'sistema',x:'Fase de lances aberta. Tempo inicial: 10 minutos.'},
-  {s:'LICITANTE-3301',t:'licitante',x:'Lance: R$ 48.500,00/mês.'},
-  {s:'SISTEMA',t:'sistema',x:'Menor lance: R$ 46.200,00.'},
-  {s:'LICITANTE-7823',t:'licitante',x:'Manifesto intenção de recurso quanto à habilitação do 1º colocado.'},
-  {s:'PREGOEIRO',t:'pregoeiro',x:'Registrada intenção de recurso. Prazo: 3 dias úteis para motivação.'},
-  {s:'SISTEMA',t:'sistema',x:'Fase de lances encerrada. Analisando habilitação.'},
-  {s:'PREGOEIRO',t:'pregoeiro',x:'Regularidade fiscal e trabalhista verificadas. Prosseguindo análise técnica.'},
-  {s:'LICITANTE-4521',t:'licitante',x:'O licitante foi desclassificado no lote 2?'},
-  {s:'PREGOEIRO',t:'pregoeiro',x:'Sim. Preço inexequível — art. 59 da Lei 14.133/2021.'},
-  {s:'SISTEMA',t:'sistema',x:'Item 01 adjudicado. Aguardando homologação.'},
-  {s:'PREGOEIRO',t:'pregoeiro',x:'Sessão encerrada. Ata disponível em até 24h.'},
-];
-
-// ── INIT ───────────────────────────────────────────────────────
-updateClock(); setInterval(updateClock, 1000); renderKw();
-if(ST.serverUrl) {
+// ── INIT ─────────────────────────────────────────────────────
+updateClock(); setInterval(updateClock, 1000);
+if (ST.serverUrl) {
   document.getElementById('srvUrl').value = ST.serverUrl;
   checkServer();
 }
-
-// Service Worker + Push
-if('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').then(reg => {
-    ST.swReg = reg;
-    checkNotifStatus();
-  }).catch(e => console.warn('SW error', e));
+    ST.swReg = reg; checkNotifStatus();
+  }).catch(() => {});
+}
+startPolling();
+
+function updateClock() { document.getElementById('clk').textContent = new Date().toLocaleTimeString('pt-BR'); }
+
+// ── SERVER ───────────────────────────────────────────────────
+async function saveServer() {
+  const url = document.getElementById('srvUrl').value.trim().replace(/\/$/, '');
+  ST.serverUrl = url;
+  localStorage.setItem('bll_robot_server', url);
+  await checkServer();
+  if (ST.pushSub) await sendSubToServer(ST.pushSub);
 }
 
-function updateClock(){document.getElementById('clk').textContent=new Date().toLocaleTimeString('pt-BR');}
-
-// ── SOUND ─────────────────────────────────────────────────────
-function toggleSnd(){ST.snd=!ST.snd;document.getElementById('sndBtn').textContent=ST.snd?'🔔':'🔕';}
-function beep(){
-  if(!ST.snd)return;
-  try{
-    const c=new(window.AudioContext||window.webkitAudioContext)();
-    const o=c.createOscillator(),g=c.createGain();
-    o.connect(g);g.connect(c.destination);
-    o.frequency.value=880;o.type='sine';
-    g.gain.setValueAtTime(.25,c.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.35);
-    o.start();o.stop(c.currentTime+.35);
-  }catch(e){}
+async function checkServer() {
+  const b = document.getElementById('pbanner');
+  if (!ST.serverUrl) { b.className = 'pbanner warn'; b.textContent = '⚠ Configure o servidor'; return; }
+  try {
+    const r = await fetch(ST.serverUrl + '/', { signal: AbortSignal.timeout(6000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    b.className = 'pbanner ok'; b.textContent = '✅ Conectado';
+    document.getElementById('stAct').textContent = data.sessions?.filter(s => s.status === 'monitoring').length || 0;
+    document.getElementById('stDev').textContent = data.devices || 0;
+    document.getElementById('gst').textContent = `${data.sessions?.length || 0} sessões`;
+    const dot = document.getElementById('gpulse');
+    dot.style.background = 'var(--green)'; dot.style.boxShadow = '0 0 6px var(--green)';
+    ST.sessions = data.sessions || [];
+    renderSessions();
+  } catch (e) {
+    b.className = 'pbanner err'; b.textContent = '❌ ' + e.message;
+    document.getElementById('gst').textContent = 'offline';
+    document.getElementById('gpulse').style.background = 'var(--red)';
+    document.getElementById('gpulse').style.boxShadow = 'none';
+  }
 }
 
-// ── PUSH NOTIFICATIONS ─────────────────────────────────────────
-function urlBase64ToUint8Array(base64String) {
-  const padding = '='.repeat((4 - base64String.length % 4) % 4);
-  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
-  const rawData = window.atob(base64);
-  return Uint8Array.from([...rawData].map(c => c.charCodeAt(0)));
+function startPolling() {
+  if (ST.pollTimer) clearInterval(ST.pollTimer);
+  ST.pollTimer = setInterval(() => { if (ST.serverUrl) refreshStatus(); }, 15000);
+}
+
+async function refreshStatus() { await checkServer(); }
+
+// ── SESSIONS ─────────────────────────────────────────────────
+function openAdd() { document.getElementById('addM').style.display = 'flex'; setTimeout(() => document.getElementById('nName').focus(), 100); }
+function closeAdd() { document.getElementById('addM').style.display = 'none'; document.getElementById('nName').value = ''; document.getElementById('nUrl').value = ''; }
+function openSetup() { document.getElementById('setupM').style.display = 'flex'; }
+function closeSetup() { document.getElementById('setupM').style.display = 'none'; }
+
+async function addSession() {
+  if (!ST.serverUrl) { flash('⚠ Configure o servidor primeiro', 'Cole a URL do Railway na sidebar'); return; }
+  const name = document.getElementById('nName').value.trim() || 'Sessão sem nome';
+  const url = document.getElementById('nUrl').value.trim();
+  if (!url) { alert('Cole a URL da sessão BLL'); return; }
+  const id = 'sess_' + Date.now();
+  try {
+    const r = await fetch(ST.serverUrl + '/sessions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, name, pregaoUrl: url })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    closeAdd();
+    flash('✅ Sessão adicionada', `O robô está iniciando "${name}"`);
+    setTimeout(refreshStatus, 3000);
+  } catch (e) {
+    flash('❌ Erro ao adicionar', e.message);
+  }
+}
+
+async function removeSession(id) {
+  if (!confirm('Remover esta sessão do robô?')) return;
+  try {
+    await fetch(ST.serverUrl + '/sessions/' + id, { method: 'DELETE' });
+    flash('Sessão removida', 'O robô parou de monitorar');
+    setTimeout(refreshStatus, 1000);
+  } catch (e) { flash('Erro', e.message); }
+}
+
+function renderSessions() {
+  const el = document.getElementById('sessionList');
+  const empty = document.getElementById('emptyState');
+  if (!ST.sessions.length) { empty.style.display = 'flex'; return; }
+  empty.style.display = 'none';
+
+  const statusLabel = { monitoring: 'monitorando', starting: 'iniciando', logging_in: 'fazendo login', error: 'erro', stopped: 'parado' };
+
+  el.innerHTML = '';
+  el.appendChild(empty);
+
+  ST.sessions.forEach(s => {
+    const card = document.createElement('div');
+    card.className = `scard ${s.status}`;
+    const lastCheck = s.lastCheck ? new Date(s.lastCheck).toLocaleTimeString('pt-BR') : '--';
+    card.innerHTML = `
+      <div class="sc-top">
+        <div class="sc-dot ${s.status}"></div>
+        <div class="sc-name">${s.name}</div>
+        <div class="sc-status ${s.status}">${statusLabel[s.status] || s.status}</div>
+      </div>
+      <div class="sc-stats">
+        <span>msgs: <span>${s.msgCount || 0}</span></span>
+        <span>erros: <span style="color:${s.errorCount > 0 ? 'var(--red)' : 'var(--amber)'}">${s.errorCount || 0}</span></span>
+        <span>checks: <span>${lastCheck}</span></span>
+      </div>
+      <div class="sc-actions">
+        <button class="btn-sm btn-danger" onclick="removeSession('${s.id}')">Remover</button>
+      </div>
+    `;
+    el.appendChild(card);
+  });
+
+  document.getElementById('mst').textContent = `${ST.sessions.filter(s => s.status === 'monitoring').length}/${ST.sessions.length} ativas`;
+}
+
+// ── PUSH ─────────────────────────────────────────────────────
+function urlBase64ToUint8Array(b64) {
+  const pad = '='.repeat((4 - b64.length % 4) % 4);
+  const base64 = (b64 + pad).replace(/-/g, '+').replace(/_/g, '/');
+  return Uint8Array.from([...atob(base64)].map(c => c.charCodeAt(0)));
 }
 
 async function requestNotif() {
-  if(!('Notification' in window)) {
-    setNotifStatus('❌ Notificações não suportadas neste dispositivo', 'err');
-    return;
-  }
-  const perm = await Notification.requestPermission();
-  if(perm !== 'granted') {
-    setNotifStatus('❌ Permissão negada', 'err');
-    return;
-  }
-  if(!ST.swReg) {
-    setNotifStatus('⏳ Service Worker não pronto', 'warn');
-    return;
-  }
+  if (!('Notification' in window)) { setNS('❌ Não suportado', 'red'); return; }
+  const p = await Notification.requestPermission();
+  if (p !== 'granted') { setNS('❌ Permissão negada', 'red'); return; }
+  if (!ST.swReg) { setNS('⏳ SW não pronto', 'amber'); return; }
   try {
     const sub = await ST.swReg.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
     });
     ST.pushSub = sub;
-    setNotifStatus('✅ Push ativo neste dispositivo', 'ok');
+    setNS('✅ Push ativo', 'green');
     document.getElementById('notifBtn').textContent = '✅ Notificações ativas';
     await sendSubToServer(sub);
-    flash('Notificações ativas', 'Você receberá alertas mesmo com o app fechado.');
-  } catch(e) {
-    setNotifStatus('❌ Erro: '+e.message, 'err');
-  }
+    flash('🔔 Notificações ativas', 'Você receberá alertas mesmo com o iPhone bloqueado');
+  } catch (e) { setNS('❌ ' + e.message, 'red'); }
 }
 
 async function checkNotifStatus() {
-  if(!('Notification' in window)) {setNotifStatus('❌ Não suportado','err');return;}
-  if(Notification.permission === 'granted' && ST.swReg) {
+  if (!('Notification' in window)) { setNS('❌ Não suportado', 'red'); return; }
+  if (Notification.permission === 'granted' && ST.swReg) {
     const sub = await ST.swReg.pushManager.getSubscription();
-    if(sub){ST.pushSub=sub;setNotifStatus('✅ Push ativo','ok');document.getElementById('notifBtn').textContent='✅ Ativas';}
-    else setNotifStatus('🔕 Não inscrito — clique para ativar','warn');
-  } else if(Notification.permission === 'denied') {
-    setNotifStatus('❌ Bloqueado nas configurações','err');
-  } else {
-    setNotifStatus('🔔 Clique para ativar notificações push','warn');
-  }
+    if (sub) { ST.pushSub = sub; setNS('✅ Push ativo', 'green'); document.getElementById('notifBtn').textContent = '✅ Ativas'; }
+    else setNS('🔔 Clique para ativar', 'amber');
+  } else if (Notification.permission === 'denied') { setNS('❌ Bloqueado', 'red'); }
+  else setNS('🔔 Clique para ativar', 'amber');
 }
 
-function setNotifStatus(msg, cls) {
-  const el = document.getElementById('notifStatus');
-  el.textContent = msg;
-  el.style.color = cls==='ok'?'var(--green)':cls==='err'?'var(--red)':'var(--amber)';
+function setNS(msg, color) {
+  const el = document.getElementById('nstatus'); el.textContent = msg;
+  el.style.color = color === 'green' ? 'var(--green)' : color === 'red' ? 'var(--red)' : 'var(--amber)';
 }
 
 async function sendSubToServer(sub) {
-  if(!ST.serverUrl) return;
+  if (!ST.serverUrl) return;
   try {
-    await fetch(ST.serverUrl+'/subscribe', {
-      method:'POST', headers:{'Content-Type':'application/json'},
+    await fetch(ST.serverUrl + '/subscribe', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ subscription: sub.toJSON(), deviceId: ST.deviceId })
     });
-  } catch(e) { console.warn('Could not send sub to server:', e); }
+  } catch (e) {}
 }
 
-// ── SERVER ─────────────────────────────────────────────────────
-function openSetup(){document.getElementById('setupUrl').value=ST.serverUrl;document.getElementById('setupM').style.display='flex';}
-function closeSetup(){document.getElementById('setupM').style.display='none';}
-
-async function connectServer() {
-  const url = document.getElementById('setupUrl').value.trim().replace(/\/$/,'');
-  if(!url){alert('Digite a URL do servidor.');return;}
-  ST.serverUrl = url;
-  localStorage.setItem('bll_server_url', url);
-  document.getElementById('srvUrl').value = url;
-  closeSetup();
-  await checkServer();
-  if(ST.pushSub) await sendSubToServer(ST.pushSub);
-}
-
-async function saveServer() {
-  const url = document.getElementById('srvUrl').value.trim().replace(/\/$/,'');
-  ST.serverUrl = url;
-  localStorage.setItem('bll_server_url', url);
-  await checkServer();
-}
-
-async function checkServer() {
-  const b = document.getElementById('pushBanner');
-  if(!ST.serverUrl){b.className='push-banner warn';b.textContent='⚠ Servidor não configurado';return;}
+async function testPush() {
+  if (!ST.serverUrl) { flash('⚠ Servidor não configurado', ''); return; }
   try {
-    const r = await fetch(ST.serverUrl+'/', {signal:AbortSignal.timeout(5000)});
-    if(r.ok){
-      b.className='push-banner ok';b.textContent='✅ Servidor conectado';
-    } else throw new Error('HTTP '+r.status);
-  } catch(e) {
-    b.className='push-banner err';b.textContent='❌ Servidor offline: '+e.message;
-  }
+    const r = await fetch(ST.serverUrl + '/notify-test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    const d = await r.json();
+    flash('📲 Push enviado', `Para ${d.sent} dispositivo(s)`);
+  } catch (e) { flash('❌ Erro', e.message); }
 }
 
-async function registerSessionOnServer(sess) {
-  if(!ST.serverUrl || !sess.endpoint) return;
-  try {
-    await fetch(ST.serverUrl+'/sessions', {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ id: sess.id, name: sess.name, endpoint: sess.endpoint })
-    });
-  } catch(e) { console.warn('registerSession error:', e); }
+// ── SIDEBAR ──────────────────────────────────────────────────
+function toggleSidebar() {
+  ST.sideOpen = !ST.sideOpen;
+  document.getElementById('sidebar').classList.toggle('open', ST.sideOpen);
 }
 
-async function unregisterSessionOnServer(id) {
-  if(!ST.serverUrl) return;
-  try { await fetch(ST.serverUrl+'/sessions/'+id, {method:'DELETE'}); } catch(e){}
-}
-
-// ── ALERTS ─────────────────────────────────────────────────────
+// ── ALERTS ───────────────────────────────────────────────────
 function flash(title, msg) {
-  ST.alerts++;document.getElementById('stA').textContent=ST.alerts;
-  const el=document.createElement('div');el.className='af';
-  el.innerHTML=`<div class="at">⚡ ${title}</div><div class="am">${msg.slice(0,90)}</div>`;
+  const el = document.createElement('div'); el.className = 'af';
+  el.innerHTML = `<div class="at">${title}</div>${msg ? `<div class="am">${msg}</div>` : ''}`;
   document.getElementById('alerts').appendChild(el);
-  setTimeout(()=>el.remove(),4500);
-}
-
-// ── SIDEBAR ────────────────────────────────────────────────────
-function toggleSidebar(){
-  ST.sideOpen=!ST.sideOpen;
-  const s=document.getElementById('sidebar');
-  const cb=document.getElementById('cbtn');
-  if(ST.sideOpen){s.classList.add('open');cb.style.display='block';}
-  else{s.classList.remove('open');cb.style.display='none';}
-}
-
-// ── MODALS ─────────────────────────────────────────────────────
-function openAdd(){document.getElementById('addM').style.display='flex';setTimeout(()=>document.getElementById('nN').focus(),100);}
-function closeAdd(){document.getElementById('addM').style.display='none';['nN','nU','nE'].forEach(id=>document.getElementById(id).value='');}
-
-// ── SESSIONS ───────────────────────────────────────────────────
-function now(){return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
-
-function addSession(){
-  const name=document.getElementById('nN').value.trim()||'Sessão sem nome';
-  const url=document.getElementById('nU').value.trim();
-  const ep=document.getElementById('nE').value.trim();
-  const id='s'+Date.now();
-  const sess={id,name,url,endpoint:ep,messages:[],status:'loading',unread:0,isDemo:!ep};
-  ST.sessions.push(sess); closeAdd();
-  buildTab(sess); sw(id); renderSidebar();
-  if(sess.isDemo) startDemo(sess); else { startLocal(sess); registerSessionOnServer(sess); }
-  updateGlobal();
-}
-
-function addDemo(){
-  const id='d'+Date.now();
-  const sess={id,name:'Demo — Pregão 08/2026',url:'bllcompras.com',endpoint:'',messages:[],status:'demo',unread:0,isDemo:true};
-  ST.sessions.push(sess);
-  buildTab(sess); sw(id); renderSidebar();
-  addMsg(sess,{s:'SISTEMA',t:'sistema',x:'Modo demonstração. Mensagens simuladas com alertas reais.'});
-  startDemo(sess); updateGlobal();
-  if(ST.sideOpen)toggleSidebar();
-}
-
-function removeSession(id){
-  clearInterval(ST.timers[id]);
-  unregisterSessionOnServer(id);
-  ST.sessions=ST.sessions.filter(s=>s.id!==id);
-  document.getElementById('tab-'+id)?.remove();
-  document.getElementById('view-'+id)?.remove();
-  renderSidebar(); updateGlobal();
-  sw(ST.sessions.length?ST.sessions[0].id:'home');
-}
-
-function startDemo(sess){
-  sess.status='demo'; ST.demoIdx[sess.id]=0;
-  setTimeout(()=>demoTick(sess),2000);
-  ST.timers[sess.id]=setInterval(()=>demoTick(sess),(ST.interval*1000)+Math.random()*5000);
-}
-function demoTick(sess){
-  const raw=DEMO[ST.demoIdx[sess.id]%DEMO.length]; ST.demoIdx[sess.id]++;
-  addMsg(sess,{s:raw.s,t:raw.t,x:raw.x});
-}
-
-async function startLocal(sess){
-  const poll=async()=>{
-    try{
-      const proxy='https://corsproxy.io/?'+encodeURIComponent(sess.endpoint);
-      const r=await fetch(proxy,{signal:AbortSignal.timeout(8000)});
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      const data=await r.json(); sess.status='online';
-      const list=Array.isArray(data)?data:(data.mensagens||data.messages||data.data||data.items||[]);
-      list.forEach(m=>{
-        const x=m.texto||m.mensagem||m.message||m.content||'';
-        const s=m.remetente||m.usuario||m.sender||m.user||'?';
-        const t=s.toLowerCase().includes('pregoeiro')?'pregoeiro':s.toLowerCase()==='sistema'?'sistema':'licitante';
-        const uid=String(m.id||m._id||(s+x).slice(0,40));
-        if(!sess.messages.find(v=>v._uid===uid))addMsg(sess,{s,t,x,_uid:uid});
-      });
-    }catch(e){
-      sess.status='error';
-      if(!sess._es){sess._es=true;addMsg(sess,{s:'SISTEMA',t:'sistema',x:'⚠ Erro local: '+e.message+'. O servidor backend continua notificando push independentemente.'});}
-    }
-    updateDot(sess); if(ST.tab===sess.id)renderChat(sess.id); renderSidebar();
-  };
-  poll(); ST.timers[sess.id]=setInterval(poll,ST.interval*1000);
-}
-
-function addMsg(sess,m){
-  m.time=now(); m.fresh=true;
-  sess.messages.push(m);
-  ST.msgs++; document.getElementById('stT').textContent=ST.msgs;
-  if(ST.tab!==sess.id){sess.unread++;updateTB(sess);updateSB(sess);}
-  const kw=ST.kws.some(k=>m.x.toLowerCase().includes(k.toLowerCase()));
-  if(kw||m.t==='pregoeiro'){
-    beep();
-    const match=m.x.match(new RegExp(ST.kws.join('|'),'i'));
-    if(kw)flash('Palavra-chave: '+(match?match[0]:''),m.x);
-    else flash('Pregoeiro — '+sess.name,m.x);
-  }
-  if(ST.tab===sess.id)renderChat(sess.id);
-  renderSidebar();
-}
-
-// ── BUILD TAB/VIEW ─────────────────────────────────────────────
-function buildTab(sess){
-  const tab=document.createElement('div');
-  tab.className='tab'; tab.id='tab-'+sess.id;
-  tab.innerHTML=`<span>${sess.name.slice(0,16)}${sess.name.length>16?'…':''}</span><span id="tb-${sess.id}"></span>`;
-  tab.onclick=()=>sw(sess.id);
-  document.getElementById('tb').appendChild(tab);
-
-  const view=document.createElement('div');
-  view.id='view-'+sess.id;
-  view.style.cssText='flex:1;display:none;flex-direction:column;overflow:hidden;';
-  view.innerHTML=`
-    <div class="ca" id="ca-${sess.id}"></div>
-    <div class="cf">
-      <span id="sd2-${sess.id}" style="font-size:12px;color:var(--text-dim)">●</span>
-      <span class="cfi">${sess.name} · ${sess.isDemo?'DEMO':'REAL'}</span>
-      <button class="btn-sm btn-danger" onclick="removeSession('${sess.id}')">Remover</button>
-    </div>`;
-  document.getElementById('tc').appendChild(view);
-}
-
-// ── SWITCH TAB ─────────────────────────────────────────────────
-function sw(id){
-  ST.tab=id;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('tab-'+id)?.classList.add('active');
-  document.getElementById('view-home').style.display='none';
-  document.querySelectorAll('[id^="view-s"],[id^="view-d"]').forEach(v=>v.style.display='none');
-  if(id==='home'){document.getElementById('view-home').style.display='flex';return;}
-  const v=document.getElementById('view-'+id); if(v)v.style.display='flex';
-  const sess=ST.sessions.find(s=>s.id===id);
-  if(sess){sess.unread=0;updateTB(sess);updateSB(sess);renderChat(id);}
-  renderSidebar();
-  if(ST.sideOpen)toggleSidebar();
-}
-
-// ── RENDER ─────────────────────────────────────────────────────
-function renderChat(id){
-  const sess=ST.sessions.find(s=>s.id===id); if(!sess)return;
-  const el=document.getElementById('ca-'+id); if(!el)return;
-  const atBot=el.scrollHeight-el.scrollTop-el.clientHeight<80;
-  el.innerHTML=sess.messages.map((m,i)=>{
-    const isLast=i===sess.messages.length-1&&m.fresh;
-    const kw=ST.kws.some(k=>m.x.toLowerCase().includes(k.toLowerCase()));
-    return `<div class="msg ${isLast||kw?'hl':''}">
-      <span class="mt">${m.time||''}</span>
-      <div class="mb">
-        <div class="ms ${m.t}">${m.s}${isLast?'<span class="nb">NOVO</span>':''}</div>
-        <div class="mtx ${m.t==='sistema'?'sis':''}">${hiKw(m.x)}</div>
-      </div>
-    </div>`;
-  }).join('');
-  if(atBot||sess.messages.length<=5)el.scrollTop=el.scrollHeight;
-  const d=document.getElementById('sd2-'+id);
-  if(d){const c={online:'var(--green)',demo:'var(--blue)',error:'var(--red)',offline:'var(--text-dim)',loading:'var(--amber)'};d.style.color=c[sess.status];}
-}
-
-function renderSidebar(){
-  const el=document.getElementById('slist');
-  if(!ST.sessions.length){el.innerHTML='<div style="font-size:10px;color:var(--text-dim)">Nenhuma sessão</div>';return;}
-  el.innerHTML=ST.sessions.map(s=>`
-    <div class="sitem ${ST.tab===s.id?'active':''}" onclick="sw('${s.id}')">
-      <div class="sdot ${s.status}"></div>
-      <span class="sname">${s.name}</span>
-      <span id="sb-${s.id}">${s.unread>0?`<span class="sbadge">${s.unread}</span>`:''}</span>
-    </div>`).join('');
-  const a=ST.sessions.filter(s=>s.status==='online'||s.status==='demo').length;
-  document.getElementById('stAct').textContent=a;
-  document.getElementById('mst').textContent=`${a}/${ST.sessions.length} ativas`;
-}
-
-function updateDot(s){const d=document.getElementById('sdot-'+s.id);if(d)d.className='sdot '+s.status;}
-function updateTB(s){const b=document.getElementById('tb-'+s.id);if(b)b.innerHTML=s.unread?`<span class="tbadge">${s.unread}</span>`:'';} 
-function updateSB(s){const b=document.getElementById('sb-'+s.id);if(b)b.innerHTML=s.unread?`<span class="sbadge">${s.unread}</span>`:'';} 
-function updateGlobal(){
-  const n=ST.sessions.length,a=ST.sessions.filter(s=>s.status==='online'||s.status==='demo').length;
-  document.getElementById('gst').textContent=`${a}/${n}`;
-  const d=document.getElementById('gpulse');
-  d.style.background=a>0?'var(--green)':'var(--text-dim)';
-  d.style.boxShadow=a>0?'0 0 6px var(--green)':'none';
-}
-
-function renderKw(){
-  document.getElementById('kwl').innerHTML=ST.kws.map(k=>`
-    <span onclick="rmKw('${k}')" style="background:rgba(245,166,35,.1);border:1px solid rgba(245,166,35,.3);border-radius:3px;padding:2px 6px;font-size:9px;color:var(--amber);font-family:'JetBrains Mono',monospace;cursor:pointer">${k} ×</span>`).join('');
-}
-function addKw(){const v=document.getElementById('kwi').value.trim();if(v&&!ST.kws.includes(v)){ST.kws.push(v);renderKw();}document.getElementById('kwi').value='';}
-function rmKw(k){ST.kws=ST.kws.filter(x=>x!==k);renderKw();}
-function hiKw(t){
-  let r=t;
-  ST.kws.forEach(k=>{const re=new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');r=r.replace(re,'<span class="kwh">$1</span>');});
-  return r;
+  setTimeout(() => el.remove(), 4000);
 }
 </script>
 </body>

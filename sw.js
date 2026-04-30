@@ -1,4 +1,4 @@
-const CACHE = 'bll-v2';
+const CACHE = 'bll-robot-v1';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192.png', '/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -22,18 +22,18 @@ self.addEventListener('fetch', e => {
   );
 });
 
-// ── PUSH NOTIFICATIONS ────────────────────────────────────────
+// ── PUSH ──────────────────────────────────────────────────────
 self.addEventListener('push', e => {
   if (!e.data) return;
-  const data = e.data.json();
+  const d = e.data.json();
   e.waitUntil(
-    self.registration.showNotification(data.title, {
-      body: data.body,
-      icon: data.icon || '/apple-touch-icon.png',
+    self.registration.showNotification(d.title, {
+      body: d.body,
+      icon: d.icon || '/apple-touch-icon.png',
       badge: '/icon-192.png',
-      tag: data.tag || 'bll',
+      tag: d.tag || 'bll',
       renotify: true,
-      requireInteraction: false,
+      vibrate: [200, 100, 200],
       data: { url: '/' }
     })
   );
